@@ -81,7 +81,15 @@ const previewObserver = new IntersectionObserver((entries) => {
     }
   });
 }, { rootMargin: "240px 0px", threshold: 0.15 });
-document.querySelectorAll(".fv-preview-video").forEach((video) => previewObserver.observe(video));
+document.querySelectorAll(".fv-preview-video").forEach((video) => {
+  video.addEventListener("play", () => {
+    if (video.muted) return;
+    document.querySelectorAll(".fv-preview-video").forEach((other) => {
+      if (other !== video) other.pause();
+    });
+  });
+  previewObserver.observe(video);
+});
 document.addEventListener("click", (event) => {
   const button = event.target.closest(".fv-play");
   if (!button) return;
